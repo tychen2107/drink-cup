@@ -148,7 +148,7 @@ const COL={pearl:'#e5cfc6',ice:'#cfe3ea',carton:'#f6ebcc'};
 const ICL=['boba','pearl','ice','tea','coffee','juice','soda','alc','carton','cvs'];
 const ICN={boba:'手搖杯',pearl:'珍珠杯',ice:'冰沙',tea:'茶杯',coffee:'馬克杯',juice:'玻璃杯',soda:'汽水罐',alc:'酒杯',carton:'盒裝',cvs:'寶特瓶'};
 const MON=['🍵','🍓','🌸','🌿','🥭','🍋','🍉','🧊','🍊','🌼','🧋','☕'];
-const SUG=['無糖','微糖','半糖','少糖','全糖','固定'],ICE=['去冰','微冰','少冰','正常冰','常溫','熱','固定'];
+const SUG=['無糖','1分糖','2分糖','微糖','半糖','少糖','全糖','固定'],ICE=['去冰','微冰','少冰','正常冰','常溫','熱','固定'];
 const p=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
