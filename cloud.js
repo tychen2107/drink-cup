@@ -1,7 +1,7 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js';
 import {getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut} from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js';
 import {initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, onSnapshot, writeBatch, runTransaction} from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js';
-import {records, journal, changes} from './cloud-data.js';
+import {records, journal, changes} from './cloud-data.js?v=7';
 
 const app = initializeApp({
   apiKey: 'AIzaSyDuPHKM1xOgbjjDnzDi_U99TVb35pjaX50',
@@ -133,7 +133,7 @@ onAuthStateChanged(auth, user => {
       let migrated = false;
       try { migrated = localStorage.getItem('drinkjournal-migrated-' + user.uid) === '1'; } catch {}
       migration.hidden = migrated || !(local.entries.length || local.favs.length ||
-        Object.keys(local.notes).length || Object.keys(local.nodrink).length || local.theme);
+        Object.keys(local.notes).length || Object.keys(local.nodrink).length || Object.keys(local.tasteTips||{}).length || local.theme);
     }
   }, error => {
     ready = pending = false;

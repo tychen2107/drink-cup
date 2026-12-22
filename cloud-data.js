@@ -4,7 +4,7 @@ export function records(data) {
     result.set(kind + '-' + encodeURIComponent(key), {kind, key, value});
   }
   for (const entry of data.entries) add('entry', entry.id, entry);
-  for (const kind of ['notes', 'nodrink']) {
+  for (const kind of ['notes', 'nodrink', 'tasteTips']) {
     for (const [key, value] of Object.entries(data[kind] || {})) add(kind, key, value);
   }
   for (const key of ['start', 'favs', 'theme']) {
@@ -14,11 +14,11 @@ export function records(data) {
 }
 
 export function journal(documents, start) {
-  const data = {start, entries: [], notes: {}, nodrink: {}, favs: []};
+  const data = {start, entries: [], notes: {}, nodrink: {}, favs: [], tasteTips: {}};
   for (const {kind, key, value, removed} of documents) {
     if (removed) continue;
     if (kind === 'entry') data.entries.push(value);
-    if (kind === 'notes' || kind === 'nodrink') {
+    if (kind === 'notes' || kind === 'nodrink' || kind === 'tasteTips') {
       Object.defineProperty(data[kind], key, {value, enumerable: true, writable: true, configurable: true});
     }
     if (kind === 'setting' && ['start', 'favs', 'theme'].includes(key)) data[key] = value;
