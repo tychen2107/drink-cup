@@ -1,7 +1,7 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js';
 import {getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut} from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js';
 import {initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, onSnapshot, writeBatch, runTransaction} from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js';
-import {records, journal, changes} from './cloud-data.js?v=7';
+import {records, journal, changes} from './cloud-data.js?v=8';
 
 const app = initializeApp({
   apiKey: 'AIzaSyDuPHKM1xOgbjjDnzDi_U99TVb35pjaX50',
