@@ -1,7 +1,8 @@
 export function records(data) {
   const result = new Map();
   function add(kind, key, value) {
-    result.set(kind + '-' + encodeURIComponent(key), {kind, key, value});
+    // Keep the saved comparison snapshot independent of the editable journal.
+    result.set(kind + '-' + encodeURIComponent(key), {kind, key, value: structuredClone(value)});
   }
   for (const entry of data.entries) add('entry', entry.id, entry);
   for (const kind of ['notes', 'nodrink', 'tasteTips']) {
